@@ -1,0 +1,42 @@
+{
+  "scenario": {
+    "title": "A New Chapter / �µ�ƪ��",
+    "difficulty": "Grounded, realistic consequences",
+    "historical_baseline": "Real history as background; plausible divergence after player actions",
+    "start_date": "2015-09-01",
+    "player_start": "An adult arriving in an unnamed fictional town",
+    "family_focus": "Player-defined",
+    "gpt_access": "Private, in-mind assistant; fictional unlimited access"
+  },
+  "state": {
+    "date": "2015-09-01",
+    "player": {
+      "name": null,
+      "birth_date": null,
+      "age_at_start": 25,
+      "age_is_estimate": true,
+      "education": null,
+      "location": "An unnamed fictional town",
+      "health": null,
+      "finances": { "cash_cny": null, "assets": [], "liabilities": [] },
+      "retained_memories": "Only details explicitly established by the player",
+      "gpt": { "available": true, "exclusive": true, "interface": "in-mind", "token_limit": null, "cost": 0, "network_required": false, "device_required": false }
+    },
+    "world": {
+      "public": { "country": null, "city": null, "time_of_day": "Morning" },
+      "true_world": { "historical_divergences": [], "unseen_events": [] },
+      "history_sources": []
+    },
+    "characters": {},
+    "relationships": {},
+    "pending": {},
+    "ledger": [],
+    "facts": { "player_knows_gpt_is_private": true }
+  },
+  "event": {
+    "importance": "everyday",
+    "public_summary": "The fictional player arrives in a new town. Their story is yet to begin.",
+    "tags": ["opening", "example"],
+    "character_ids": []
+  }
+}

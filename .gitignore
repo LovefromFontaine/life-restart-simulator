@@ -1,0 +1,27 @@
+# Private runtime data: never commit these.
+/saves/
+/local-scenarios/
+/turns/
+/research/
+/scratch/
+/animation/
+/preview-*/
+/scenarios/*
+!/scenarios/example.json
+
+# Database, credentials, local agent configuration and generated artifacts.
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.tmp
+*.log
+.env
+.env.*
+*.pem
+*.key
+.codex/
+.claude/
+node_modules/
+.DS_Store
+Thumbs.db
