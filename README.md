@@ -1,6 +1,6 @@
 # Life Restart Simulator
 
-English | [��������](README.zh-CN.md)
+English | [简体中文](README.zh-CN.md)
 
 A persistent, open-ended life simulation engine designed for AI agents. Re-enter a historical era or create an alternate world. Speak and act in natural language, follow an ordinary life or pursue extraordinary ambitions, and let your choices have lasting consequences.
 

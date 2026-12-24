@@ -8,7 +8,7 @@ export function excerpt(value, limit) {
   if (typeof value !== 'string') return value;
   const chars = [...value];
   if (chars.length <= limit) return value;
-  const marker = '�����ԡ���', rest = Math.max(0, limit - [...marker].length);
+  const marker = '…〔略〕…', rest = Math.max(0, limit - [...marker].length);
   const head = Math.ceil(rest * 0.65);
   return chars.slice(0, head).join('') + marker + chars.slice(chars.length - (rest - head)).join('');
 }
@@ -17,7 +17,7 @@ function brief(value, depth = 0) {
   if (typeof value === 'string') return excerpt(value, depth === 0 ? 130 : 100);
   if (Array.isArray(value)) return value.slice(-2).map(v => brief(v, depth + 1));
   if (obj(value)) {
-    if (depth > 3) return '�����ԭ����';
+    if (depth > 3) return '〔详见原档〕';
     return Object.fromEntries(Object.entries(value).slice(0, 8).map(([k, v]) => [k, brief(v, depth + 1)]));
   }
   return value;
@@ -85,7 +85,7 @@ export function buildResume({ save, revision, scenario, calculated_age, state, r
     return d(kb, b).localeCompare(d(ka, a));
   });
   const pending = pack(activePending.map(([k, v]) => [k, obj(v) ? brief({ status: v.status, due_date: v.due_date, schedule_status: v.schedule_status, remind_days_before: v.remind_days_before, description: v.description, known_to_player: v.known_to_player, visibility: v.visibility }) : brief(v)]), 760);
-  const pending_index = pack(activePending.filter(([k]) => !Object.hasOwn(pending, k)).map(([k,v]) => [k, excerpt(v?.status ?? '״̬δ��', 42)]), 240);
+  const pending_index = pack(activePending.filter(([k]) => !Object.hasOwn(pending, k)).map(([k,v]) => [k, excerpt(v?.status ?? '状态未设', 42)]), 240);
 
   const characters = pack(activeIds.map(id => {
     const c = people[id];
@@ -94,7 +94,7 @@ export function buildResume({ save, revision, scenario, calculated_age, state, r
       internal: { personality: c.internal?.personality },
       ...(state.relationships[id]?.status ? { relationship_status: state.relationships[id].status } : {}) })];
   }), 1050);
-  const character_index = pack(activeIds.filter(id => !Object.hasOwn(characters, id)).map(id => [id, excerpt(people[id].name ?? people[id].role ?? 'δ����', 35)]), 340);
+  const character_index = pack(activeIds.filter(id => !Object.hasOwn(characters, id)).map(id => [id, excerpt(people[id].name ?? people[id].role ?? '未命名', 35)]), 340);
 
   const facts = pack(prioritize(state.facts, Object.keys(state.facts).filter(k => /correction/.test(k)).reverse()).map(([k,v]) => [k, brief(v)]), 350);
   const worldPublic = pack(prioritize(state.world.public, ['current_scene', 'city', 'school', 'time_of_day', 'country']).map(([k,v]) => [k, brief(v)]), 420);

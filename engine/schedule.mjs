@@ -7,7 +7,7 @@ const statuses = new Set(['scheduled', 'completed', 'cancelled', 'missed']);
 export const dateOK = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().slice(0, 10) === s;
 const shift = (date, days) => new Date(Date.parse(date) + days * DAY).toISOString().slice(0, 10);
 const diff = (a, b) => Math.round((Date.parse(a) - Date.parse(b)) / DAY);
-const legacyClosed = item => /^(?:��?���|��?����|����|��?ȡ��|��?�ر�|��?���|��?ʧЧ|��?����|������Լʱ���ѹ�)/.test(String(item?.status ?? '').trim());
+const legacyClosed = item => /^(?:已?完成|已?结束|作废|已?取消|已?关闭|已?解决|已?失效|已?过期|当日邀约时间已过)/.test(String(item?.status ?? '').trim());
 
 export function isClosedPending(item) {
   return statuses.has(item?.schedule_status) ? item.schedule_status !== 'scheduled' : legacyClosed(item);

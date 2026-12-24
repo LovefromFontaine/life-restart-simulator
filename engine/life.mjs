@@ -357,7 +357,7 @@ function readSearchOpts(terms, defaultLimit) {
     else if (t === '--limit' || t === '--revision') {
       const raw = terms[++i];
       if (!/^\d+$/.test(raw ?? '') || !Number.isSafeInteger(Number(raw))) fail(`${t} requires an integer`);
-      if (t === '--limit') { limit = Number(raw); if (limit < 1 || limit > 30) fail('--limit must be 1�C30'); }
+      if (t === '--limit') { limit = Number(raw); if (limit < 1 || limit > 30) fail('--limit must be 1–30'); }
       else revision = Number(raw);
     } else if (t.startsWith('--')) fail(`Unknown search flag: ${t}`);
     else if (t.trim()) keywords.push(t.toLowerCase());
